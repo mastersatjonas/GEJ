@@ -1,6 +1,6 @@
 /* ======================================================
    STYLE.CSS — G&J REFRIGERAÇÃO
-   Tema: Copa + Refrigeração Premium
+   Tema: Black Friday + Refrigeração Premium
 ====================================================== */
 
 :root {
@@ -13,6 +13,7 @@
   --cinza: #f4f7fb;
   --texto: #263238;
   --whatsapp: #25d366;
+  --preto: #000000;
 }
 
 /* RESET */
@@ -53,9 +54,9 @@ a {
 
 /* HEADER */
 header,
-.cup-header {
-  background:
-    linear-gradient(135deg, #08111f 0%, #003cff 55%, #00b140 100%);
+.site-header {
+  background: var(--preto);
+  border-bottom: 2px solid var(--amarelo);
   color: white;
   padding: 18px 0;
   position: sticky;
@@ -101,34 +102,45 @@ nav {
   color: var(--amarelo);
 }
 
-/* BANNER COPA */
-.cup-banner {
-  background:
-    linear-gradient(90deg, var(--verde), var(--amarelo), var(--azul));
-  color: white;
+/* BOTÃO DO MENU (aparece só no celular) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid var(--amarelo);
+  color: var(--amarelo);
+  font-size: 24px;
+  line-height: 1;
+  padding: 4px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* BANNER DA CAMPANHA */
+.promo-banner {
+  background: var(--amarelo);
+  color: var(--preto);
   text-align: center;
   padding: 14px 10px;
   font-weight: 900;
   font-size: 17px;
   letter-spacing: 0.3px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  animation: brilhoCopa 4s ease-in-out infinite;
+  animation: brilhoBanner 4s ease-in-out infinite;
 }
 
-@keyframes brilhoCopa {
+@keyframes brilhoBanner {
   50% {
-    filter: brightness(1.18);
+    filter: brightness(1.12);
   }
 }
 
 /* HERO */
 .hero,
-.cup-hero {
+.promo-hero {
   min-height: 88vh;
   background:
-    radial-gradient(circle at top left, rgba(0, 177, 64, 0.35), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(0, 60, 255, 0.4), transparent 30%),
-    linear-gradient(rgba(0, 0, 0, 0.74), rgba(0, 0, 0, 0.8)),
+    radial-gradient(circle at top left, rgba(255, 215, 0, 0.14), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.1), transparent 30%),
+    linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.86)),
     url("./img/gej.jpg") center/cover no-repeat;
   color: white;
   display: flex;
@@ -139,27 +151,27 @@ nav {
   padding: 110px 20px 90px;
 }
 
-.cup-hero::before {
-  content: "⚽";
+.promo-hero::before {
+  content: "🖤";
   position: absolute;
   right: 7%;
   top: 18%;
   font-size: 130px;
   opacity: 0.08;
-  animation: bolaFlutuando 6s ease-in-out infinite;
+  animation: flutuar 6s ease-in-out infinite;
 }
 
-.cup-hero::after {
+.promo-hero::after {
   content: "❄️";
   position: absolute;
   left: 8%;
   bottom: 15%;
   font-size: 100px;
   opacity: 0.1;
-  animation: bolaFlutuando 5s ease-in-out infinite reverse;
+  animation: flutuar 5s ease-in-out infinite reverse;
 }
 
-@keyframes bolaFlutuando {
+@keyframes flutuar {
   50% {
     transform: translateY(-18px) rotate(8deg);
   }
@@ -174,7 +186,7 @@ nav {
   display: inline-block;
   background: rgba(255, 215, 0, 0.16);
   color: var(--amarelo);
-  border: 1px solid rgba(255, 215, 0, 0.45);
+  border: 1px solid var(--amarelo);
   padding: 9px 18px;
   border-radius: 999px;
   font-weight: 900;
@@ -187,6 +199,7 @@ nav {
   margin-bottom: 22px;
   font-weight: 900;
   text-transform: uppercase;
+  color: white;
 }
 
 .hero p {
@@ -220,6 +233,47 @@ nav {
   flex-wrap: wrap;
 }
 
+/* CONTADOR REGRESSIVO */
+.bf-countdown {
+  margin: 22px auto;
+  text-align: center;
+}
+
+.bf-countdown-title {
+  font-weight: 800;
+  color: var(--amarelo);
+  margin-bottom: 10px;
+}
+
+.bf-timer {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bf-timer div {
+  background: var(--preto);
+  border: 2px solid var(--amarelo);
+  border-radius: 12px;
+  padding: 10px 14px;
+  min-width: 70px;
+}
+
+.bf-timer span {
+  display: block;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--amarelo);
+  line-height: 1;
+}
+
+.bf-timer small {
+  color: white;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
 /* BOTÕES */
 .btn {
   display: inline-flex;
@@ -227,7 +281,7 @@ nav {
   justify-content: center;
   gap: 8px;
   background: var(--amarelo);
-  color: var(--azul-escuro);
+  color: var(--preto);
   padding: 14px 28px;
   border-radius: 999px;
   font-weight: 900;
@@ -242,30 +296,25 @@ nav {
   filter: brightness(1.05);
 }
 
-.btn-copa {
-  background:
-    linear-gradient(135deg, var(--amarelo), #fff176);
-  color: #08111f;
+.btn-primary {
+  background: var(--amarelo);
+  color: var(--preto);
 }
 
-.btn-whatsapp-copa,
 .btn-whatsapp {
-  background:
-    linear-gradient(135deg, var(--whatsapp), #18a94f);
+  background: linear-gradient(135deg, var(--whatsapp), #18a94f);
   color: white;
   box-shadow: 0 10px 25px rgba(37, 211, 102, 0.32);
 }
 
 .btn-emergency {
-  background:
-    linear-gradient(135deg, #ff3b30, #ff7a00);
+  background: linear-gradient(135deg, #ff3b30, #ff7a00);
   color: white;
   box-shadow: 0 10px 25px rgba(255, 59, 48, 0.25);
 }
 
 .btn-maps {
-  background:
-    linear-gradient(135deg, #4285f4, #255ecf);
+  background: linear-gradient(135deg, #4285f4, #255ecf);
   color: white;
 }
 
@@ -288,8 +337,7 @@ nav {
   display: block;
   width: 120px;
   height: 5px;
-  background:
-    linear-gradient(90deg, var(--verde), var(--amarelo), var(--azul));
+  background: linear-gradient(90deg, var(--verde), var(--amarelo), var(--azul));
   margin: 15px auto 0;
   border-radius: 999px;
 }
@@ -302,88 +350,95 @@ nav {
   color: #607d8b;
 }
 
-/* PROMO COPA */
-.cup-promo {
-  background:
-    radial-gradient(circle at top, rgba(0, 60, 255, 0.08), transparent 35%),
-    white;
+/* OFERTAS BLACK FRIDAY */
+.promo-section {
+  background: #0b0b0b;
 }
 
-.cup-cards {
+.promo-section .section-title,
+.promo-section .section-subtitle {
+  color: white;
+}
+
+.promo-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
 }
 
-.cup-card {
-  background: white;
+.promo-card {
+  background: #151515;
+  color: white;
   border-radius: 24px;
   padding: 32px;
   text-align: center;
-  border: 2px solid rgba(0, 60, 255, 0.08);
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.08);
+  border: 1px solid #333;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
   transition: 0.35s;
   position: relative;
   overflow: hidden;
 }
 
-.cup-card::before {
+.promo-card::before {
   content: "";
   position: absolute;
   width: 180px;
   height: 180px;
-  background: rgba(232, 247, 255, 0.8);
+  background: rgba(255, 215, 0, 0.08);
   border-radius: 50%;
   right: -70px;
   top: -80px;
 }
 
-.cup-card:hover {
+.promo-card:hover {
   transform: translateY(-10px);
 }
 
-.cup-card.featured {
-  background:
-    linear-gradient(135deg, var(--azul), var(--verde));
-  color: white;
+.promo-card.featured {
+  border: 2px solid var(--amarelo);
 }
 
-.cup-icon {
+.promo-icon {
   font-size: 46px;
   margin-bottom: 15px;
 }
 
-.cup-card h3 {
+.promo-card h3 {
   font-size: 23px;
   margin-bottom: 12px;
-  color: inherit;
+  color: var(--amarelo);
 }
 
-.cup-callout {
+.promo-callout {
   margin-top: 45px;
-  background:
-    linear-gradient(135deg, var(--azul-escuro), var(--azul));
-  color: white;
+  background: var(--amarelo);
+  color: var(--preto);
   border-radius: 26px;
   text-align: center;
   padding: 42px 24px;
-  box-shadow: 0 20px 55px rgba(0, 60, 255, 0.25);
+  box-shadow: 0 20px 55px rgba(255, 215, 0, 0.2);
 }
 
-.cup-callout h3 {
+.promo-callout h3 {
   font-size: 32px;
   margin-bottom: 10px;
+  color: var(--preto);
 }
 
-.cup-callout p {
+.promo-callout p {
   margin-bottom: 24px;
   font-size: 18px;
+  color: var(--preto);
+}
+
+.promo-callout .btn-primary {
+  background: var(--preto);
+  color: var(--amarelo);
 }
 
 /* ESTATÍSTICAS */
 .stats-section {
-  background:
-    linear-gradient(135deg, var(--azul-escuro), #0c2348);
+  background: linear-gradient(135deg, var(--azul-escuro), #0c2348);
   color: white;
   padding: 65px 0;
 }
@@ -395,8 +450,7 @@ nav {
 }
 
 .stat-card {
-  background:
-    linear-gradient(135deg, rgba(0, 60, 255, 0.9), rgba(0, 177, 64, 0.85));
+  background: linear-gradient(135deg, rgba(0, 60, 255, 0.9), rgba(0, 177, 64, 0.85));
   padding: 30px 20px;
   border-radius: 22px;
   text-align: center;
@@ -429,8 +483,7 @@ nav {
 }
 
 .emergency-box {
-  background:
-    linear-gradient(135deg, #ff3b30, #ff9500);
+  background: linear-gradient(135deg, #ff3b30, #ff9500);
   color: white;
   padding: 30px;
   border-radius: 24px;
@@ -460,7 +513,7 @@ nav {
   background: white;
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
   transition: 0.35s;
   position: relative;
   border: none;
@@ -503,8 +556,7 @@ nav {
 
 /* MARCAS */
 .brands-section {
-  background:
-    linear-gradient(135deg, #e8f7ff, white);
+  background: linear-gradient(135deg, #e8f7ff, white);
 }
 
 .brands-grid {
@@ -532,8 +584,7 @@ nav {
 
 .authorized-box {
   margin-top: 35px;
-  background:
-    linear-gradient(135deg, var(--azul), var(--verde));
+  background: linear-gradient(135deg, var(--azul), var(--verde));
   color: white;
   padding: 25px;
   border-radius: 22px;
@@ -544,8 +595,7 @@ nav {
 
 /* APOIO AO ESPORTE */
 .sports-support {
-  background:
-    linear-gradient(135deg, var(--azul-escuro), var(--azul));
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
   color: white;
 }
 
@@ -578,8 +628,7 @@ nav {
 
 /* SOBRE */
 .highlighted-section {
-  background:
-    linear-gradient(135deg, #f0f8ff, #ffffff);
+  background: linear-gradient(135deg, #f0f8ff, #ffffff);
   border-top: 5px solid var(--amarelo);
   border-bottom: 5px solid var(--amarelo);
 }
@@ -667,7 +716,7 @@ nav {
   background: white;
   padding: 34px;
   border-radius: 24px;
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.10);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.1);
   border-top: 6px solid var(--amarelo);
 }
 
@@ -708,14 +757,14 @@ nav {
 /* LOCALIZAÇÃO */
 #localizacao {
   background:
-    radial-gradient(circle at top left, rgba(0, 177, 64, 0.10), transparent 30%),
+    radial-gradient(circle at top left, rgba(0, 177, 64, 0.1), transparent 30%),
     linear-gradient(135deg, #f5f8ff, #e8f7ff);
   position: relative;
   overflow: hidden;
 }
 
 #localizacao::before {
-  content: "⚽";
+  content: "🖤";
   position: absolute;
   top: 30px;
   left: 5%;
@@ -834,8 +883,7 @@ nav {
 
 /* FOOTER */
 footer {
-  background:
-    linear-gradient(135deg, var(--azul-escuro), #003cff);
+  background: linear-gradient(135deg, var(--azul-escuro), #003cff);
   color: white;
   padding: 55px 0 22px;
 }
@@ -906,12 +954,8 @@ footer {
 @media (max-width: 480px) {
 
   header,
-  .cup-header {
+  .site-header {
     padding: 14px 0;
-  }
-
-  nav {
-    flex-direction: column;
   }
 
   .logo {
@@ -919,20 +963,13 @@ footer {
     justify-content: center;
   }
 
-  .menu {
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    text-align: center;
-  }
-
-  .cup-banner {
+  .promo-banner {
     font-size: 14px;
     padding: 12px 8px;
   }
 
   .hero,
-  .cup-hero {
+  .promo-hero {
     min-height: auto;
     padding: 90px 15px 70px;
   }
@@ -957,7 +994,7 @@ footer {
     padding: 60px 0;
   }
 
-  .cup-cards,
+  .promo-cards,
   .services,
   .stats-grid,
   .brands-grid,
@@ -1019,22 +1056,18 @@ footer {
 /* RESPONSIVO TABLET */
 @media (min-width: 481px) and (max-width: 1024px) {
 
-  nav {
-    flex-direction: column;
-  }
-
   .menu {
     flex-wrap: wrap;
     justify-content: center;
   }
 
   .hero,
-  .cup-hero {
+  .promo-hero {
     min-height: auto;
     padding: 110px 30px 90px;
   }
 
-  .cup-cards,
+  .promo-cards,
   .services,
   .testimonials {
     grid-template-columns: repeat(2, 1fr);
@@ -1073,5 +1106,235 @@ footer {
 @media (min-width: 1025px) {
   .services {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* MENU MOBILE (celular e tablet pequeno) — fica por último para valer sobre as regras acima */
+@media (max-width: 768px) {
+  .site-header nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-header .menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding-top: 12px;
+  }
+
+  .site-header .menu.open {
+    display: flex;
+  }
+}
+
+/* RESPONSIVO CELULAR PEQUENO (até 360px) */
+@media (max-width: 359px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .site-header {
+    padding: 10px 0;
+  }
+
+  .logo {
+    font-size: 16px;
+    gap: 8px !important;
+  }
+
+  .logo span {
+    margin-left: 3px;
+  }
+
+  .logo img {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  .menu-toggle {
+    font-size: 20px;
+    padding: 3px 10px;
+  }
+
+  .promo-banner {
+    font-size: 12px;
+    padding: 10px 6px;
+  }
+
+  .hero,
+  .promo-hero {
+    padding: 70px 12px 55px;
+  }
+
+  .hero-tag {
+    font-size: 12px;
+    padding: 7px 12px;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .hero p {
+    font-size: 15px;
+  }
+
+  .highlight-item {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+
+  .bf-timer {
+    gap: 6px;
+  }
+
+  .bf-timer div {
+    min-width: 58px;
+    padding: 8px 8px;
+  }
+
+  .bf-timer span {
+    font-size: 22px;
+  }
+
+  .bf-timer small {
+    font-size: 10px;
+  }
+
+  .btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+
+  .promo-card,
+  .testimonial-card {
+    padding: 22px 16px;
+  }
+
+  .promo-card h3 {
+    font-size: 19px;
+  }
+
+  .promo-callout {
+    padding: 30px 16px;
+  }
+
+  .promo-callout h3 {
+    font-size: 23px;
+  }
+
+  .promo-callout p {
+    font-size: 15px;
+  }
+
+  .stat-card h3 {
+    font-size: 30px;
+  }
+
+  .emergency-box {
+    padding: 22px 16px;
+  }
+
+  .emergency-box h2 {
+    font-size: 21px;
+  }
+
+  .service-img {
+    height: 180px;
+  }
+
+  .service-content {
+    padding: 18px;
+  }
+
+  .service-content h3 {
+    font-size: 19px;
+  }
+
+  .brand-card {
+    padding: 16px 10px;
+    font-size: 14px;
+  }
+
+  .authorized-box {
+    font-size: 16px;
+    padding: 18px 14px;
+  }
+
+  .support-box h2 {
+    font-size: 26px;
+  }
+
+  .support-box p {
+    font-size: 15px;
+  }
+
+  .about-img {
+    height: 230px;
+  }
+
+  .about-content h3 {
+    font-size: 24px;
+  }
+
+  .contact-form {
+    padding: 20px 14px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    font-size: 15px;
+    padding: 11px 12px;
+  }
+
+  .location-card {
+    padding: 22px 14px;
+  }
+
+  .map-container {
+    height: 270px;
+  }
+
+  .map-overlay {
+    padding: 8px 14px;
+  }
+
+  .map-pin {
+    font-size: 22px;
+  }
+
+  .footer-section h3 {
+    font-size: 18px;
+  }
+
+  .whatsapp-float {
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+    right: 14px;
   }
 }
